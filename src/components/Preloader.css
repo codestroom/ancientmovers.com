@@ -89,6 +89,29 @@
   100% { opacity: 1; transform: scale(1)    translateY(0);    }
 }
 
+/* ── New Year greeting (seasonal) ── */
+.pl .pl__greeting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 7vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #1A0800;
+  text-align: center;
+  white-space: nowrap;
+  animation: pl-logo-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+.pl__greeting span {
+  display: block;
+  font-size: 1.9em;
+  line-height: 1;
+  background: linear-gradient(135deg, #F7921E, #C4650A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ── Tagline ── */
 .pl__tagline {
   margin: 0;
@@ -226,6 +249,7 @@
   .pl__loader         { margin-top: 0; gap: 10px; }
   .pl__road           { height: 10px; }
   .pl__truck          { font-size: clamp(1.3rem, 4.5vh, 1.8rem); }
+  .pl .pl__greeting   { font-size: 1.3rem; }
   .pl__blob--a        { width: 320px; height: 320px; }
   .pl__blob--b        { width: 260px; height: 260px; }
 }
@@ -234,6 +258,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pl--exit        { animation: none; opacity: 0; }
   .pl__logo-wrap,
+  .pl .pl__greeting,
   .pl__tagline,
   .pl__loader      { animation: none; opacity: 1; }
   .pl__road-fill   { animation: none; width: 100%; }

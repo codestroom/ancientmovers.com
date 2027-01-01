@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import NewYearBanner from './components/NewYearBanner.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
@@ -23,6 +24,7 @@ export default function App() {
       {loading && <Preloader onDone={() => setLoading(false)} />}
       <CustomCursor />
       <ScrollToTop />
+      <NewYearBanner />
       <Navbar />
       <main>
         <Routes>

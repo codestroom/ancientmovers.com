@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FaTruck } from 'react-icons/fa';
+import { NEW_YEAR, isNewYearSeason } from '../data/newYear.js';
 import './Preloader.css';
 
 export default function Preloader({ onDone }) {
@@ -23,6 +24,13 @@ export default function Preloader({ onDone }) {
         <div className="pl__logo-wrap">
           <img src="/logo.png" alt="Ancient Movers" className="pl__logo" />
         </div>
+
+        {isNewYearSeason() && (
+          <p className="pl__greeting">
+            Happy New Year
+            <span>{NEW_YEAR}</span>
+          </p>
+        )}
 
         {/* Tagline */}
         <p className="pl__tagline">Detroit&rsquo;s Most Trusted Movers</p>

@@ -1,0 +1,111 @@
+.nyh__fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.nyh__road {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Two separate motions: the track moves sideways at a constant speed on every
+   screen width, while the truck rides up and down the curve of .ch__wave. */
+.nyh__track {
+  --truck: 170px;
+  --trip: 17s;
+  position: absolute;
+  left: 0; bottom: 0;
+  width: calc(100% + var(--truck));
+  transform: translateX(calc(var(--truck) * -1));
+  animation: nyhDrive var(--trip) linear infinite;
+  will-change: transform;
+}
+.nyh__truck {
+  width: var(--truck);
+  height: auto;
+  transform-origin: 49% 100%;
+  filter: drop-shadow(0 0 18px rgba(247,146,30,.4));
+  animation: nyhRide var(--trip) linear infinite;
+}
+@keyframes nyhDrive {
+  from { transform: translateX(calc(var(--truck) * -1)); }
+  to   { transform: translateX(calc(100% - var(--truck))); }
+}
+/* Height and tilt sampled from the wave path, for wide and phone screens */
+@keyframes nyhRide {
+  0% { transform: translateY(-35.0px) rotate(0.0deg); }
+  10% { transform: translateY(-30.7px) rotate(4.0deg); }
+  20% { transform: translateY(-25.1px) rotate(0.6deg); }
+  30% { transform: translateY(-25.6px) rotate(-1.0deg); }
+  40% { transform: translateY(-29.0px) rotate(-1.7deg); }
+  50% { transform: translateY(-33.4px) rotate(-1.8deg); }
+  60% { transform: translateY(-37.5px) rotate(-1.4deg); }
+  70% { transform: translateY(-39.8px) rotate(-0.4deg); }
+  80% { transform: translateY(-38.3px) rotate(1.6deg); }
+  90% { transform: translateY(-29.5px) rotate(5.6deg); }
+  100% { transform: translateY(-23.0px) rotate(0.0deg); }
+}
+@keyframes nyhRidePhone {
+  0% { transform: translateY(-35.0px) rotate(0.0deg); }
+  10% { transform: translateY(-31.6px) rotate(4.8deg); }
+  20% { transform: translateY(-29.8px) rotate(7.4deg); }
+  30% { transform: translateY(-26.2px) rotate(-1.3deg); }
+  40% { transform: translateY(-28.7px) rotate(-4.9deg); }
+  50% { transform: translateY(-33.2px) rotate(-5.6deg); }
+  60% { transform: translateY(-37.3px) rotate(-3.9deg); }
+  70% { transform: translateY(-38.2px) rotate(0.9deg); }
+  80% { transform: translateY(-31.4px) rotate(11.8deg); }
+  90% { transform: translateY(-28.1px) rotate(7.2deg); }
+  100% { transform: translateY(-23.0px) rotate(0.0deg); }
+}
+
+.nyh__small,
+.nyh__year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-anchor: middle;
+  fill: #fff;
+}
+.nyh__small { font-size: 11px; letter-spacing: .12em; }
+.nyh__year  { font-size: 38px; }
+
+.nyh__wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nyhSpin .7s linear infinite;
+}
+@keyframes nyhSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 560px) {
+  .nyh__track { --truck: 130px; --trip: 10s; }
+  /* No glow on phones: re-blurring it every frame makes the truck stutter */
+  .nyh__truck { animation-name: nyhRidePhone; filter: none; }
+  .nyh__wheel { animation-duration: 1s; }
+}
+
+/* Reduced motion (also switched on by some phones' battery savers):
+   drive to the middle once, then stay parked instead of looping.
+   !important is needed to beat the site-wide reduced-motion reset in global.css. */
+@media (prefers-reduced-motion: reduce) {
+  .nyh__road .nyh__track,
+  .nyh__road .nyh__truck {
+    animation-duration: var(--trip) !important;
+    animation-iteration-count: .5 !important;
+    animation-fill-mode: forwards;
+    animation-play-state: paused;
+  }
+  .nyh__road .nyh__wheel { animation: none; }
+  .nyh__road.is-seen .nyh__track,
+  .nyh__road.is-seen .nyh__truck { animation-play-state: running; }
+}
+
+/* Tighten the desktop hero so the truck is visible on the first screen */
+@media (min-width: 961px) {
+  .ch.ch--new-year { min-height: calc(100vh - 100px); }
+  .ch--new-year .ch__inner { padding-top: 112px; padding-bottom: 138px; }
+}

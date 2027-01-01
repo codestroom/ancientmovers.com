@@ -6,6 +6,8 @@ import {
   FaStar, FaClock, FaAward, FaMapMarkerAlt,
 } from 'react-icons/fa';
 import { SITE } from '../data/siteData.js';
+import { isNewYearSeason } from '../data/newYear.js';
+import { NewYearFireworks, NewYearTruck } from './NewYearHero.jsx';
 import './CinematicHero.css';
 
 const fadeUp = {
@@ -42,6 +44,7 @@ function useIsMobile() {
 
 export default function CinematicHero() {
   const isMobile = useIsMobile();
+  const newYear = isNewYearSeason();
   const bgVideoRef = useRef(null);
   const visualVideoRef = useRef(null);
 
@@ -60,7 +63,7 @@ export default function CinematicHero() {
   }, [isMobile]);
 
   return (
-    <section className="ch">
+    <section className={`ch${newYear ? ' ch--new-year' : ''}`}>
 
       {/* ── Decorative background ── */}
       <div className="ch__bg" aria-hidden="true">
@@ -83,6 +86,7 @@ export default function CinematicHero() {
         <div className="ch__blob ch__blob--2" />
         <div className="ch__blob ch__blob--3" />
         <div className="ch__dot-grid" />
+        {newYear && <NewYearFireworks />}
         {SPARKLES.map((s, i) => (
           <span key={i} className="ch__sparkle" style={{
             left: s.left, top: s.top,
@@ -204,6 +208,8 @@ export default function CinematicHero() {
         </motion.div>
 
       </div>
+
+      {newYear && <NewYearTruck />}
 
       {/* ── Wave into next section ── */}
       <svg className="ch__wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
